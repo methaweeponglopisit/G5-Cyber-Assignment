@@ -54,7 +54,7 @@ func LoadConfig() (Config, error) {
 	}
 
 	c := Config{
-		CodeFromStage1: get("STAGE2_CODE"),
+		CodeFromStage1: get("STAGE1_CODE"),
 		CoverwayCode:   get("STAGE2_COVERWAY"),
 		StatueCount:    get("STAGE2_STATUE"),
 		GardenPaths:    get("STAGE2_GARDEN"),
