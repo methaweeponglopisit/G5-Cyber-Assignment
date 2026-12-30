@@ -1,0 +1,7 @@
+# ค่าลับ ห้าม push
+.env
+
+# ไฟล์ที่คอมไพล์แล้ว
+impostor-server
+impostor-server.exe
+*.exe

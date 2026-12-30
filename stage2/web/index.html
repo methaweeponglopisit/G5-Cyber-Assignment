@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Impostor — ด่านที่ 2</title>
+<style>
+  :root {
+    --sky:#9DD2F7; --cream:#F8F6F0; --ink:#111111; --white:#FFFFFF; --yellow:#FFD21F;
+    --blue:#4D83FF; --purple:#8B73E8; --orange:#F47B20; --red:#E34E4E; --rule:#D9D6CC;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin:0; color:var(--ink); background:var(--cream);
+    font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif; line-height:1.6;
+    padding: env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: ui-monospace, Menlo, monospace; }
+
+  /* nav */
+  nav { background: var(--sky); border-bottom: 3px solid var(--ink); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; }
+  .mark { width:36px; height:36px; border-radius:50%; background:var(--yellow); border:3px solid var(--ink); display:grid; place-items:center; font-size:.8rem; box-shadow:3px 3px 0 var(--ink); }
+  .links { display:flex; gap:18px; font-size:.95rem; flex-wrap:wrap; }
+  .links a { color:var(--ink); text-decoration:none; }
+  .pill { display:inline-block; background:var(--ink); color:var(--white); border-radius:999px; padding:8px 18px; text-decoration:none; font-weight:700; }
+
+  /* hero */
+  .hero { background: var(--sky); padding: 56px 0 72px; border-bottom: 3px solid var(--ink); position:relative; }
+  .hero .wrap { display:grid; grid-template-columns: 1.15fr 1fr; gap:40px; align-items:center; }
+  .eyebrow { display:inline-block; background:var(--white); border:2px solid var(--ink); border-radius:999px; padding:4px 14px; font-size:.85rem; font-weight:700; box-shadow:3px 3px 0 var(--ink); }
+  h1 { font-size: clamp(3rem, 8vw, 5.2rem); line-height:.95; margin:18px 0 12px; font-weight:900; letter-spacing:-1px; }
+  .lead { font-size:1.15rem; max-width: 36ch; margin:0 0 22px; }
+  .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; border:3px solid var(--ink); border-radius:999px; padding:10px 22px; font-weight:800; text-decoration:none; color:var(--ink); background:var(--white); box-shadow:4px 4px 0 var(--ink); }
+  .btn.dark { background:var(--ink); color:var(--white); }
+  .case { background:var(--white); border:3px solid var(--ink); border-radius:24px; padding:22px; box-shadow:7px 7px 0 var(--ink); transform: rotate(1.5deg); }
+  .case h3 { margin:0 0 10px; font-size:1.1rem; display:flex; justify-content:space-between; }
+  .case .row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px dashed var(--rule); font-size:.95rem; }
+  .case .row:first-of-type { border-top:0; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; border:2px solid var(--ink); }
+  .tag { font-size:.75rem; font-weight:700; border:2px solid var(--ink); border-radius:999px; padding:0 8px; }
+
+  /* stats */
+  .stats { background:var(--cream); padding:28px 0; border-bottom:3px solid var(--ink); }
+  .stats .wrap { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; text-align:center; }
+  .stat { background:var(--white); border:3px solid var(--ink); border-radius:20px; padding:16px 8px; box-shadow:4px 4px 0 var(--ink); }
+  .stat b { display:block; font-size:2rem; font-weight:900; }
+  .stat span { font-size:.9rem; color:#444; }
+
+  /* sections */
+  section.block { padding: 64px 0; }
+  .head { display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:end; margin-bottom:28px; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); line-height:1.05; margin:0; font-weight:900; }
+  .head p { margin:0; color:#333; }
+  .cards3 { display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+  .card { background:var(--white); border:3px solid var(--ink); border-radius:22px; padding:22px; box-shadow:6px 6px 0 var(--ink); }
+  .card .num { width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--white); display:grid; place-items:center; font-weight:800; margin-bottom:12px; }
+  .card h3 { margin:0 0 8px; font-size:1.2rem; }
+  .card p { margin:0; font-size:.98rem; color:#333; }
+
+  /* steps grid */
+  .steps7 { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; }
+  .step { background:var(--white); border:2px solid var(--ink); border-radius:16px; padding:14px; }
+  .step b { display:block; font-size:1.8rem; color:var(--blue); }
+  .step span { font-weight:700; }
+
+  /* stage bands */
+  .band { background: var(--blue); color: var(--white); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); }
+  .band .head p { color: var(--white); }
+  .band h2 { color: var(--white); }
+  .stage-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+  .stage { background:var(--cream); color:var(--ink); border:3px solid var(--ink); border-radius:22px; padding:22px; box-shadow:6px 6px 0 var(--ink); }
+  .stage .k { font-size:.8rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .stage h3 { margin:6px 0 8px; font-size:1.25rem; }
+  .stage p { margin:0 0 10px; font-size:.98rem; }
+  .stage ul { margin:0; padding-left:18px; font-size:.95rem; }
+
+  /* factors */
+  .factors { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+  .factor { background:var(--white); border:3px solid var(--ink); border-radius:20px; padding:20px; }
+  .icon { width:52px; height:52px; border-radius:14px; border:3px solid var(--ink); display:grid; place-items:center; font-weight:900; font-size:1.2rem; margin-bottom:12px; }
+  .factor h3 { margin:0 0 6px; font-size:1.1rem; }
+  .factor p { margin:0; font-size:.95rem; color:#333; }
+
+  /* suspects */
+  .suspects { display:grid; grid-template-columns: repeat(4,1fr); gap:16px; }
+  .sus { background:var(--white); border:3px solid var(--ink); border-radius:18px; padding:16px; box-shadow:4px 4px 0 var(--ink); }
+  .sus b { font-size:1.1rem; }
+  .sus p { margin:4px 0 0; font-size:.92rem; color:#444; }
+
+  /* rules / callout */
+  .callout { background:var(--yellow); border:3px solid var(--ink); border-radius:22px; padding:24px; box-shadow:6px 6px 0 var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .callout h3 { margin:0 0 8px; }
+  .callout ul { margin:0; padding-left:18px; }
+
+  /* faq */
+  .faq { display:grid; grid-template-columns: 1fr 1fr; gap:0 40px; }
+  .qa { padding:18px 0; border-top:1px solid var(--rule); }
+  .qa b { display:block; font-size:1.05rem; margin-bottom:4px; }
+  .qa p { margin:0; color:#444; font-size:.95rem; }
+
+  /* footer */
+  footer { position:relative; background: var(--sky); padding: 70px 0 28px; border-top:3px solid var(--ink); margin-top: 40px; }
+  footer svg { position:absolute; top:-38px; left:0; width:100%; height:40px; display:block; }
+  footer .wrap { display:grid; grid-template-columns: 1fr auto 1fr; gap:16px; align-items:center; }
+  footer .links { justify-content:center; }
+  footer .copy { text-align:right; color:#222; font-size:.9rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .head, .callout, .faq { grid-template-columns: 1fr; }
+    .cards3, .stage-grid, .factors, .suspects { grid-template-columns: 1fr; }
+    .steps7 { grid-template-columns: repeat(2,1fr); }
+    .stats .wrap { grid-template-columns: repeat(2,1fr); }
+    footer .wrap { grid-template-columns: 1fr; text-align:center; }
+    footer .copy { text-align:center; }
+    .case { transform:none; }
+  }
+
+#game-root { color: var(--ink); }
+#game-root .steps { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+#game-root .steps span { flex:1 1 110px; text-align:center; font-size:.8rem; font-weight:700; padding:8px 6px; background:var(--white); border:2px solid var(--ink); border-radius:999px; color:#555; box-shadow:2px 2px 0 var(--ink); }
+#game-root .steps span.on { background:var(--yellow); color:var(--ink); }
+#game-root .steps span.done { background:var(--sky); color:var(--ink); }
+#game-root .card { background:var(--white); border:3px solid var(--ink); border-radius:22px; padding:22px; margin-bottom:18px; box-shadow:6px 6px 0 var(--ink); }
+#game-root h2 { font-size:1.35rem; font-weight:900; margin:0 0 10px; line-height:1.2; color:var(--ink); letter-spacing:0; }
+#game-root p { margin:8px 0; color:#222; }
+#game-root .muted { color:#555; font-size:.95rem; }
+#game-root input, #game-root select, #game-root textarea { width:100%; padding:11px 14px; margin:6px 0 12px; background:var(--white); color:var(--ink); border:2px solid var(--ink); border-radius:12px; font-size:1rem; font-family:inherit; }
+#game-root textarea { min-height:80px; }
+#game-root button { background:var(--ink); color:var(--white); border:0; border-radius:999px; padding:11px 22px; font-size:1rem; font-weight:800; cursor:pointer; box-shadow:3px 3px 0 var(--blue); margin-top:6px; font-family:inherit; }
+#game-root button:disabled { opacity:.4; cursor:not-allowed; box-shadow:none; }
+#game-root button.ghost { background:var(--white); color:var(--ink); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+#game-root .msg { min-height:1.4em; font-size:.95rem; margin-top:8px; font-weight:700; }
+#game-root .msg.ok { color:#1d7a3a; }
+#game-root .msg.err { color:#c0392b; }
+#game-root .row { padding:14px 0; border-top:2px dashed var(--rule); }
+#game-root .row:first-of-type { border-top:0; }
+#game-root .tag { display:inline-block; font-size:.75rem; font-weight:800; background:var(--sky); border:2px solid var(--ink); border-radius:999px; padding:0 8px; margin-right:6px; color:var(--ink); }
+#game-root .clue { background:var(--yellow); border:2px solid var(--ink); border-radius:14px; padding:10px 14px; margin:10px 0; color:var(--ink); font-weight:600; }
+#game-root .log { font-family:ui-monospace,Menlo,monospace; font-size:.85rem; color:#2b5fc7; font-weight:700; }
+#game-root .answer { background:var(--cream); border:2px solid var(--ink); border-radius:12px; padding:9px 12px; margin:8px 0; font-size:.95rem; color:var(--ink); }
+#game-root .secret { font-family:ui-monospace,Menlo,monospace; background:var(--cream); border:2px solid var(--ink); border-radius:10px; padding:9px 12px; word-break:break-all; font-size:.9rem; }
+#game-root .otp { font-family:ui-monospace,Menlo,monospace; font-size:2.4rem; letter-spacing:6px; text-align:center; margin:12px 0 6px; color:var(--ink); font-weight:800; }
+#game-root .otp.warn { color:#c0392b; }
+#game-root .bar { height:14px; background:var(--white); border:2px solid var(--ink); border-radius:999px; overflow:hidden; margin:8px 0; }
+#game-root .bar > div { height:100%; background:var(--sky); width:100%; transition:width .9s linear, background .3s; }
+#game-root .bar > div.warn { background:var(--yellow); }
+#game-root .banner { background:var(--sky); border:3px solid var(--ink); border-radius:22px; padding:26px; text-align:center; box-shadow:6px 6px 0 var(--ink); }
+#game-root .banner h2 { color:var(--ink); }
+#game-root .gfoot { color:#555; font-size:.85rem; text-align:center; margin-top:24px; }
+.play-hero .wrap { display:block; }
+.play-hero h1 { font-size:clamp(2.6rem,7vw,4.2rem); margin:14px 0 6px; }
+.play-hero .lead { max-width:none; }
+#view-play .gfoot { color:#555; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit"><span class="mark">SE</span> Social Engineer</a>
+    <a class="pill" href="/">← กลับหน้าแรก</a>
+  </div>
+</nav>
+<header class="hero play-hero">
+  <div class="wrap">
+    <span class="eyebrow">CASE FILE 004 · ENTITY AUTHENTICATION</span>
+    <h1>THE IMPOSTOR</h1>
+    <p class="lead">ด่านที่ 2 · บัญชีลับ NEXUS</p>
+  </div>
+</header>
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div id="game-root">
+      <div class="steps" id="steps"></div>
+      <div id="app"></div>
+      <div class="gfoot">เกม CTF วิชา Cyber Security Fundamentals · ข้อมูลทั้งหมดเป็นของจำลอง</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const API = "/api/stage2";
+const STEP_NAMES = ["เปิดแฟ้ม","Audit Log","สอบปากคำ","ลงพื้นที่","วิเคราะห์","ระบุเจ้าของ","ยืนยันตัวตน"];
+const TOKEN_LOGS = ["CW-03","MS-02","GD-01","TK-04"];
+const SUSPECTS = [
+  { id:"alex", name:"Alex", role:"System Administrator", log:"CW-03 · Access Record", answers:[
+    "เช้าวันจันทร์ฉันไปตรวจระบบที่ Coverway และเห็นป้ายเขียนรหัส CW-03",
+    "สวนหน้าห้อง 300 มีทางเดิน 3 เส้นที่มาตัดกัน ฉันนับเองกับมือ",
+    "รูปปั้นมาสคอตที่ตึกดิจิมี 7 องค์ประกอบ ฉันจำได้ดี",
+    "สัตว์เลี้ยงของฉันชื่อ Malee"] },
+  { id:"bella", name:"Bella", role:"Data Analyst", log:"MS-02 · View Evidence", answers:[
+    "ฉันไม่เคยไป Coverway เลย",
+    "ทางเดินในสวนหน้าห้อง 300 มี 5 เส้น",
+    "รูปปั้นที่ตึกดิจิมี 5 องค์ประกอบ",
+    "สัตว์เลี้ยงของฉันชื่อ Ding"] },
+  { id:"chris", name:"Chris", role:"Developer", log:"GD-01 · Update Credential", answers:[
+    "ฉันเคยผ่าน Coverway ครั้งเดียวตอนไปดูระบบ Credential เห็นป้ายเขียน CW-03",
+    "ฉันเคยเดินผ่านสวน เห็นทางเดิน 3 เส้น",
+    "ฉันไม่เคยไปตึกดิจิ",
+    "ฉันไม่มีสัตว์เลี้ยง"] },
+  { id:"dana", name:"Dana", role:"Researcher", log:"TK-04 · Token Registration", answers:[
+    "ฉันไม่เคยเข้า Coverway",
+    "ทางเดินในสวนมี 3 เส้น",
+    "ฉันไม่เคยไปตึกดิจิ",
+    "สัตว์เลี้ยงของฉันชื่อ Pim"] }
+];
+const QUESTIONS = [
+  "Q1 Coverway: คุณเห็นอะไรที่ Coverway",
+  "Q2 สวน: ทางเดินในสวนหน้าห้อง 300 มีกี่เส้น",
+  "Q3 ตึกดิจิ: รูปปั้นมาสคอตมีกี่องค์ประกอบ",
+  "Q4 ส่วนตัว: สัตว์เลี้ยงของคุณชื่ออะไร"
+];
+const DUCK_COLOR = { alex:"#FFD21F", bella:"#9DD2F7", chris:"#8B73E8", dana:"#E34E4E" };
+
+const S = { step: 1, interviewed: {}, notes: "", flags: {}, msg: {}, ownerLog: null, tokenSecret: null, registered: null, otpTimer: null };
+
+function duck(id) {
+  const c = DUCK_COLOR[id] || "#FFD21F";
+  return '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:middle;margin-right:8px">' +
+    '<ellipse cx="30" cy="40" rx="22" ry="15" fill="' + c + '" stroke="#111" stroke-width="3"/>' +
+    '<circle cx="43" cy="22" r="13" fill="' + c + '" stroke="#111" stroke-width="3"/>' +
+    '<polygon points="54,21 63,25 54,29" fill="#F47B20" stroke="#111" stroke-width="2"/>' +
+    '<circle cx="46" cy="19" r="2.6" fill="#111"/>' +
+    '<path d="M18 40 Q28 30 38 40 Q28 46 18 40Z" fill="none" stroke="#111" stroke-width="2.5"/>' +
+    '<path d="M22 54 L22 58 M34 54 L34 58" stroke="#F47B20" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+
+async function api(path, body) {
+  const opts = { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, credentials: "same-origin" };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API + path, opts);
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  return { status: r.status, ...j };
+}
+
+function steps() {
+  document.getElementById("steps").innerHTML = STEP_NAMES.map((n, i) => {
+    const k = i + 1;
+    const cls = k === S.step ? "on" : (k < S.step ? "done" : "");
+    return `<span class="${cls}">${k}. ${n}</span>`;
+  }).join("");
+}
+function go(n) { S.step = n; S.msg = {}; stopOtp(); render(); }
+function say(key, text, ok) { S.msg[key] = { text, ok }; render(); }
+function msgHTML(key) {
+  const m = S.msg[key];
+  return m ? `<div class="msg ${m.ok ? "ok" : "err"}">${m.text}</div>` : `<div class="msg"></div>`;
+}
+
+function render() {
+  steps();
+  const screens = [null, step1, step2, step3, step4, step5, step6, step7];
+  document.getElementById("app").innerHTML = screens[S.step]();
+  if (S.step === 7) startOtp();
+}
+
+// ---------- ขั้นที่ 1 ----------
+function step1() {
+  return `<div class="card"><h2>ขั้นที่ 1: เปิดแฟ้มคดี</h2>
+    <p>แฟ้มคดี 004 ถูกล็อกไว้ ต้องใช้รหัสที่ได้จากด่านแรก (Cryptography)</p>
+    <input id="in1" placeholder="รหัสจากด่านที่ 1" autocomplete="off">
+    <button onclick="openCase()">เปิดแฟ้ม</button>${msgHTML("s1")}</div>`;
+}
+async function openCase() {
+  const v = document.getElementById("in1").value;
+  const r = await api("/case", { code: v });
+  if (r.ok) go(2); else say("s1", r.message, false);
+}
+
+// ---------- ขั้นที่ 2 ----------
+function step2() {
+  const rows = SUSPECTS.map(s => `<div class="row">
+      <div>${duck(s.id)}<strong>${s.name}</strong> <span class="muted">· ${s.role}</span></div>
+      <div class="log">${s.log}</div></div>`).join("");
+  return `<div class="card"><h2>ขั้นที่ 2: Audit Log และเบาะแส</h2>
+    <p class="muted">Audit Log บันทึกกิจกรรมของแต่ละคน ยังไม่บอกว่าใครคือเจ้าของบัญชีตัวจริง</p>
+    ${rows}
+    <p class="muted" style="margin-top:12px">บนแฟ้มคดีมีบันทึกเบาะแส 3 ข้อ:</p>
+    <div class="clue">1) คำพูดที่เจ้าของบัญชีชอบพูดอยู่ที่ป้ายตรง Coverway หลังอาคารเรียนรวม 1</div>
+    <div class="clue">2) รูปปั้นมาสคอตที่ตึกดิจิมีองค์ประกอบที่ต้องนับ</div>
+    <div class="clue">3) สวนที่มีทางเดินมาตัดกัน ให้นับทางเดิน</div>
+    <button onclick="go(3)">เริ่มสอบปากคำ</button></div>`;
+}
+
+// ---------- ขั้นที่ 3 ----------
+function step3() {
+  const cards = SUSPECTS.map(s => {
+    if (!S.interviewed[s.id]) return `<div class="row">${duck(s.id)}<strong>${s.name}</strong> <span class="muted">· ${s.role}</span><br>
+      <button class="ghost" onclick="interview('${s.id}')">สอบปากคำ ${s.name}</button></div>`;
+    return `<div class="row">${duck(s.id)}<strong>${s.name}</strong> <span class="muted">· ${s.role}</span>
+      ${QUESTIONS.map((q, i) => `<div class="answer"><span class="tag">${q.split(" ")[0]}</span>${s.answers[i]}</div>`).join("")}</div>`;
+  }).join("");
+  const allDone = SUSPECTS.every(s => S.interviewed[s.id]);
+  return `<div class="card"><h2>ขั้นที่ 3: สอบปากคำผู้ต้องสงสัยทั้ง 4 คน</h2>
+    <p class="muted">คำตอบบอกว่าแต่ละคนเห็นอะไรที่ Coverway ที่ตึกดิจิ และในสวน ให้เอาไปเทียบกับสถานที่จริงในขั้นที่ 4 ส่วน Q4 เป็นคำถามส่วนตัว ใช้เป็นส่วนของรหัสผ่านได้เฉพาะของเจ้าของบัญชี</p>
+    ${cards}
+    <textarea id="notes" placeholder="จดบันทึกความขัดแย้ง">${S.notes}</textarea>
+    <button onclick="saveNotes(); go(4)" ${allDone ? "" : "disabled"}>ไปลงพื้นที่เก็บหลักฐาน</button>
+    ${allDone ? "" : `<p class="muted">สอบปากคำให้ครบทั้ง 4 คนก่อน</p>`}</div>`;
+}
+function interview(id) { S.interviewed[id] = true; render(); }
+function saveNotes() { const t = document.getElementById("notes"); if (t) S.notes = t.value; }
+
+// ---------- ขั้นที่ 4 ----------
+function step4() {
+  return `<div class="card"><h2>ขั้นที่ 4: ลงพื้นที่เก็บหลักฐาน</h2>
+    <p class="muted">ต้องไปดูของจริงที่จุดนั้น ค้นออนไลน์ไม่ได้ ห้ามแตะหรือย้ายสิ่งของ</p>
+    <p><strong>Coverway หลังอาคารเรียนรวม 1:</strong> รหัสอ้างอิงที่เห็นบนป้าย</p>
+    <input id="cw" placeholder="รหัสอ้างอิงจากป้าย" autocomplete="off">
+    <p><strong>รูปปั้นมาสคอต ที่ตึกดิจิ:</strong> จำนวนองค์ประกอบที่นับได้</p>
+    <input id="st" placeholder="จำนวน" inputmode="numeric" autocomplete="off">
+    <p><strong>สวนหน้าห้อง 300:</strong> จำนวนทางเดินที่มาตัดกัน</p>
+    <input id="gd" placeholder="จำนวน" inputmode="numeric" autocomplete="off">
+    <button onclick="checkField()">ตรวจหลักฐาน</button>${msgHTML("s4")}</div>`;
+}
+async function checkField() {
+  const r = await api("/field", {
+    coverway: document.getElementById("cw").value,
+    statue: document.getElementById("st").value,
+    garden: document.getElementById("gd").value
+  });
+  if (r.ok) go(5); else say("s4", r.message, false);
+}
+
+// ---------- ขั้นที่ 5 ----------
+function step5() {
+  const rows = SUSPECTS.map(s => `<div class="row"><strong>${s.name}</strong>
+      <div class="answer">Coverway: ${s.answers[0]}</div>
+      <div class="answer">สวน: ${s.answers[1]}</div>
+      <div class="answer">ตึกดิจิ: ${s.answers[2]}</div>
+      <select id="v_${s.id}">
+        <option value="">เลือกผลการเปรียบเทียบ</option>
+        <option value="ตรง">ตรงกับหลักฐานสนาม</option>
+        <option value="ขัดแย้ง">ขัดแย้งกับหลักฐานสนาม</option>
+      </select></div>`).join("");
+  return `<div class="card"><h2>ขั้นที่ 5: วิเคราะห์คำให้การ</h2>
+    <p class="muted">เทียบสิ่งที่แต่ละคนบอกว่าเห็น กับค่าที่ได้จากสถานที่จริง</p>
+    ${rows}
+    <button onclick="checkAnalysis()">ยืนยันผลการวิเคราะห์</button>${msgHTML("s5")}</div>`;
+}
+async function checkAnalysis() {
+  const verdicts = {};
+  for (const s of SUSPECTS) verdicts[s.id] = document.getElementById("v_" + s.id).value;
+  const r = await api("/analysis", { verdicts });
+  if (r.ok) { S.msg = {}; S.step = 6; render(); } else say("s5", r.message, false);
+}
+
+// ---------- ขั้นที่ 6 ----------
+function step6() {
+  if (!S.ownerLog) {
+    const options = SUSPECTS.map(s => `<option value="${s.id}">${s.name} · ${s.role}</option>`).join("");
+    return `<div class="card"><h2>ขั้นที่ 6: ระบุเจ้าของบัญชีตัวจริง</h2>
+      <p class="muted">เจ้าของบัญชีต้องมี Access Record ที่ตรงกับป้าย Coverway และคำให้การต้องไม่ขัดกับหลักฐาน</p>
+      <select id="owner">${options}</select>
+      <button onclick="chooseOwner()">ยืนยันตัวผู้ต้องสงสัย</button>${msgHTML("s6")}</div>`;
+  }
+  const rows = TOKEN_LOGS.map(log => `<div class="row">
+      <span class="log">Token ที่พบใน ${log}</span>
+      ${S.registered === log ? `<span class="muted"> · ลงทะเบียนแล้ว</span>` :
+        `<button class="ghost" onclick="registerToken('${log}')" ${S.registered ? "disabled" : ""}>ลงทะเบียนอันนี้</button>`}
+      </div>`).join("");
+  return `<div class="card"><h2>ขั้นที่ 6: ระบุเจ้าของบัญชีตัวจริง</h2>
+    <p>เจ้าของบัญชีคือ <strong>Alex</strong> Log ID ของ Alex คือ <strong>${S.ownerLog}</strong></p>
+    <p class="muted">ลงทะเบียนได้เพียงอันเดียว ให้เลือกอันที่ตรงกับเจ้าของบัญชี</p>
+    ${rows}${msgHTML("s6b")}
+    ${S.secret ? `<p>Secret ของ Token ที่ลงทะเบียน:</p><div class="secret">${S.secret}</div>` : ""}
+    ${S.registered ? `<button onclick="go(7)">ไปยืนยันตัวตน</button>` : ""}</div>`;
+}
+async function chooseOwner() {
+  const r = await api("/owner", { owner: document.getElementById("owner").value });
+  if (r.ok) { S.ownerLog = r.data.ownerLog; S.msg = {}; render(); } else say("s6", r.message, false);
+}
+async function registerToken(log) {
+  const r = await api("/token", { log });
+  if (r.ok) {
+    S.registered = log; S.secret = r.data.secret;
+    S.msg["s6b"] = { text: r.message, ok: log === S.ownerLog };
+    render();
+  } else say("s6b", r.message, false);
+}
+
+// ---------- ขั้นที่ 7 ----------
+function step7() {
+  return `<div class="card"><h2>ขั้นที่ 7: ยืนยันตัวตนด้วย MFA</h2>
+    ${S.unlocked ? `<div class="banner"><h2>Authentication Successful</h2>
+        <p>Access Granted · ผู้เล่นได้รับสิทธิ์เข้าสู่ด่านที่ 3</p>
+        <p class="muted" style="color:var(--ink)">OTP ใช้ได้เฉพาะช่วงเวลาหนึ่งเท่านั้น ถ้าคนอื่นดักรหัสไปได้ก็ใช้ซ้ำไม่ได้เมื่อหมดเวลา</p></div>` : `
+      <p><strong>ปัจจัยที่ 1 (สิ่งที่รู้): รหัสผ่านบัญชี</strong></p>
+      <input id="pw" type="password" placeholder="รหัสผ่าน" autocomplete="off">
+      <p><strong>ปัจจัยที่ 2 (สิ่งที่มี): OTP จาก Token ที่ลงทะเบียน</strong></p>
+      <div class="otp" id="otp">------</div>
+      <div class="bar"><div id="bar"></div></div>
+      <p class="muted" id="cdtext">เหลือ -- วินาที</p>
+      <input id="otpIn" placeholder="รหัส 6 หลักจากแอป" inputmode="numeric" maxlength="6" autocomplete="off">
+      <button onclick="submitAuth()">ยืนยัน</button>${msgHTML("s7")}`}</div>`;
+}
+async function submitAuth() {
+  const r = await fetch(API + "/login", {
+    method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password: document.getElementById("pw").value, otp: document.getElementById("otpIn").value })
+  });
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  if (r.ok) { S.unlocked = true; stopOtp(); render(); }
+  else say("s7", j.message || "ไม่สำเร็จ ลองใหม่อีกครั้ง", false);
+}
+
+// ---------- OTP จากเซิร์ฟเวอร์ ----------
+function startOtp() {
+  if (S.unlocked || S.otpTimer) return;
+  const tick = async () => {
+    const r = await api("/otp");
+    const el = document.getElementById("otp");
+    if (!r.ok || !el) return;
+    el.textContent = r.data.code;
+    el.classList.toggle("warn", r.data.remaining <= 5);
+    const bar = document.getElementById("bar");
+    if (bar) {
+      bar.style.width = (r.data.remaining / 120 * 100) + "%";
+      bar.classList.toggle("warn", r.data.remaining <= 5);
+    }
+    const cd = document.getElementById("cdtext");
+    if (cd) cd.textContent = r.data.remaining <= 5 ? "รหัสกำลังจะหมดอายุ เหลือ " + r.data.remaining + " วินาที" : "เหลือ " + r.data.remaining + " วินาที";
+  };
+  tick();
+  S.otpTimer = setInterval(tick, 1000);
+}
+function stopOtp() { if (S.otpTimer) { clearInterval(S.otpTimer); S.otpTimer = null; } }
+
+// ---------- เริ่มต้น: กู้ความคืบหน้าจากเซิร์ฟเวอร์ ----------
+async function init() {
+  const r = await api("/status");
+  const f = (r && r.data) || {};
+  S.flags = f;
+  if (f.unlocked) { S.unlocked = true; S.step = 7; }
+  else if (f.registered) { S.registered = f.registered; S.ownerLog = "CW-03"; S.step = 7; }
+  else if (f.ownerOK) { S.ownerLog = "CW-03"; S.step = 6; }
+  else if (f.analysisOK) S.step = 6;
+  else if (f.fieldOK) S.step = 5;
+  else if (f.caseOpen) S.step = 2;
+  else S.step = 1;
+  render();
+}
+init();
+
+</script>
+</body>
+</html>
